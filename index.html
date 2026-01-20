@@ -96,6 +96,9 @@ button[disabled]{opacity:.5;cursor:not-allowed}
 <script>
 const TOTAL = 20;
 const qTotalEl = document.getElementById('qTotal');
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsFUqTUD-jEggj5stWNDAN9l2M9pJh3WgDh55vRzTpsSz6pYgVCDK3tbDuL9scRFZI/exec"; // ide a saját script URL-ed
+
+
 qTotalEl.textContent = TOTAL;
 
 function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min }
@@ -223,7 +226,21 @@ function showFinal(){
   });
   review.appendChild(ol);
   bar.style.width='100%';
+    sendResult();
 }
+
+function sendResult(){
+  if(!playerName){ alert("Hiba: a név nincs megadva!"); return; }
+
+  const url = SCRIPT_URL + 
+    `?name=${encodeURIComponent(playerName)}&score=${score}&total=${TOTAL}`;
+
+  fetch(url)
+    .then(r => r.json())
+    .then(d => console.log("Mentve:", d))
+    .catch(err => console.error("Hiba:", err));
+}
+
 </script>
 </body>
 </html>
